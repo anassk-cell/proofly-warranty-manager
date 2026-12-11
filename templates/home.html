@@ -1,0 +1,1007 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8f5">
+
+    <title>Proofly — Your Products. Protected.</title>
+    <meta name="description" content="Keep your product receipts, warranties and service history organised with Proofly.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #12345A;
+            --green: #159B68;
+            --blue: #2475B9;
+            --paper: #F7F8F5;
+            --ink: #172B3D;
+            --muted: #718096;
+            --line: rgba(18, 52, 90, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 24px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: var(--navy);
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .nav-links a:not(.nav-button):hover {
+            color: var(--green);
+        }
+
+        .nav-button {
+            background: var(--navy);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .nav-button:hover {
+            background: var(--green);
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            padding: 150px 8% 90px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(54px, 8.5vw, 112px);
+            line-height: 0.99;
+            letter-spacing: -7px;
+            font-weight: 800;
+            color: var(--navy);
+            max-width: 950px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--green);
+        }
+
+        .hero-description {
+            max-width: 460px;
+            margin-top: 30px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .primary-button,
+        .secondary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 25px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .primary-button {
+            background: var(--green);
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: var(--navy);
+            transform: translateY(-3px);
+        }
+
+        .secondary-button {
+            border: 1px solid var(--line);
+            color: var(--navy);
+        }
+
+        .secondary-button:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .hero-orb {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            right: -100px;
+            bottom: -100px;
+            background: radial-gradient(circle, rgba(21,155,104,0.16), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-index {
+            position: absolute;
+            right: 8%;
+            bottom: 45px;
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 2px;
+        }
+
+        /* SCROLL STORY */
+
+        .story {
+            background: var(--navy);
+            color: white;
+            position: relative;
+        }
+
+        .story-inner {
+            height: 100vh;
+            min-height: 650px;
+            padding: 80px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+        }
+
+        .story-copy {
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-label {
+            color: #8ED8B8;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .story-copy h2 {
+            font-size: clamp(40px, 5vw, 68px);
+            line-height: 1.08;
+            letter-spacing: -3px;
+            margin-bottom: 25px;
+        }
+
+        .story-copy p {
+            color: rgba(255,255,255,0.65);
+            line-height: 1.8;
+            max-width: 420px;
+        }
+
+        .story-step {
+            margin-top: 35px;
+            color: #8ED8B8;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .journey {
+            width: 100%;
+            max-width: 480px;
+            justify-self: center;
+        }
+
+        .journey svg {
+            width: 100%;
+            overflow: visible;
+        }
+
+        .journey-path {
+            fill: none;
+            stroke: #51C995;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+        }
+
+        .journey-node {
+            fill: var(--navy);
+            stroke: #51C995;
+            stroke-width: 3;
+        }
+
+        .journey-text {
+            fill: white;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+        }
+
+        /* MARQUEE */
+
+        .marquee {
+            padding: 25px 0;
+            overflow: hidden;
+            background: var(--green);
+            color: white;
+            white-space: nowrap;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 24s linear infinite;
+        }
+
+        .marquee span {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            padding: 0 28px;
+        }
+
+        @keyframes marquee {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 120px 8%;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin-bottom: 65px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: clamp(40px, 6vw, 72px);
+            line-height: 1.05;
+            letter-spacing: -4px;
+        }
+
+        .section-heading h2 span {
+            color: var(--green);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid rgba(18,52,90,0.07);
+            border-radius: 20px;
+            padding: 38px;
+            min-height: 240px;
+            transition: 0.35s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 50px rgba(18,52,90,0.08);
+        }
+
+        .feature-number {
+            color: var(--green);
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card h3 {
+            color: var(--navy);
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 380px;
+            font-size: 14px;
+        }
+
+        /* LIFECYCLE */
+
+        .lifecycle {
+            padding: 110px 8%;
+            background: #EDEFEA;
+        }
+
+        .lifecycle-list {
+            max-width: 850px;
+            margin: 60px auto 0;
+        }
+
+        .lifecycle-item {
+            display: grid;
+            grid-template-columns: 70px 1fr;
+            align-items: center;
+            padding: 27px 0;
+            border-bottom: 1px solid var(--line);
+            opacity: 0.35;
+        }
+
+        .lifecycle-item .number {
+            color: var(--green);
+            font-size: 12px;
+        }
+
+        .lifecycle-item h3 {
+            color: var(--navy);
+            font-size: clamp(20px, 3vw, 30px);
+            letter-spacing: -1px;
+        }
+
+        /* CTA */
+
+        .cta {
+            min-height: 70vh;
+            background: var(--navy);
+            color: white;
+            padding: 110px 8%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta h2 {
+            font-size: clamp(45px, 7vw, 85px);
+            line-height: 1;
+            letter-spacing: -5px;
+            max-width: 850px;
+            margin-bottom: 25px;
+        }
+
+        .cta h2 span {
+            color: #51C995;
+        }
+
+        .cta p {
+            color: rgba(255,255,255,0.65);
+            max-width: 430px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .cta-band {
+            position: absolute;
+            width: 120%;
+            height: 45px;
+            bottom: 0;
+            left: -10%;
+            background: var(--green);
+            transform: rotate(-2deg) translateY(30px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer .logo {
+            font-size: 22px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .navbar {
+                padding: 20px 6%;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a:not(.nav-button) {
+                display: none;
+            }
+
+            .hero {
+                padding: 140px 7% 100px;
+                min-height: 90vh;
+            }
+
+            .hero h1 {
+                letter-spacing: -4px;
+            }
+
+            .story-inner {
+                height: auto;
+                min-height: 100vh;
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding: 90px 7%;
+            }
+
+            .journey {
+                max-width: 380px;
+            }
+
+            .features,
+            .lifecycle {
+                padding: 85px 7%;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                min-height: 200px;
+            }
+
+            .cta {
+                min-height: 65vh;
+            }
+
+            .cta h2 {
+                letter-spacing: -3px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-button {
+                padding: 10px 16px;
+            }
+
+            .hero h1 {
+                font-size: 52px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .primary-button,
+            .secondary-button {
+                padding: 13px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo">proofly<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#journey">How it works</a>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}" class="nav-button">Get Started ↗</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow hero-animate">YOUR PRODUCTS. YOUR PROOF. YOUR PEACE.</div>
+
+            <h1 class="hero-animate">
+                Every product<br>
+                has a <span class="highlight">story.</span><br>
+                Keep its proof.
+            </h1>
+
+            <p class="hero-description hero-animate">
+                Receipts get lost. Warranties expire. Service records disappear.
+                Proofly brings everything together in one organised space.
+            </p>
+
+            <div class="hero-actions hero-animate">
+                <a href="{% url 'register' %}" class="primary-button">
+                    Start with Proofly ↗
+                </a>
+
+                <a href="#journey" class="secondary-button">
+                    Discover how it works ↓
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-orb"></div>
+        <div class="hero-index mono">01 — KEEP WHAT MATTERS</div>
+    </section>
+
+    <!-- SCROLL STORY -->
+    <section class="story" id="journey">
+        <div class="story-inner">
+
+            <div class="story-copy">
+                <div class="story-label mono">02 — THE PRODUCT JOURNEY</div>
+
+                <h2>
+                    From purchase<br>
+                    to peace of mind.
+                </h2>
+
+                <p>
+                    One purchase creates a trail of important information.
+                    Proofly keeps that journey organised, from the first receipt
+                    to the last day of warranty.
+                </p>
+
+                <div class="story-step mono" id="story-step">
+                    01 / PURCHASE REGISTERED
+                </div>
+            </div>
+
+            <div class="journey">
+                <svg viewBox="0 0 440 570" role="img" aria-label="A line connecting purchase, receipt, warranty and service">
+                    <path
+                        class="journey-path"
+                        id="journey-path"
+                        d="M 80 45
+                           C 340 45, 350 145, 220 180
+                           S 80 280, 220 315
+                           S 350 410, 220 445
+                           S 100 515, 340 535"
+                    />
+
+                    <circle class="journey-node" cx="80" cy="45" r="9"/>
+                    <circle class="journey-node" cx="220" cy="180" r="9"/>
+                    <circle class="journey-node" cx="220" cy="315" r="9"/>
+                    <circle class="journey-node" cx="220" cy="445" r="9"/>
+                    <circle class="journey-node" cx="340" cy="535" r="9"/>
+
+                    <text class="journey-text" x="100" y="38">PURCHASE</text>
+                    <text class="journey-text" x="245" y="173">RECEIPT</text>
+                    <text class="journey-text" x="245" y="308">WARRANTY</text>
+                    <text class="journey-text" x="245" y="438">SERVICE</text>
+                    <text class="journey-text" x="180" y="565">PEACE OF MIND</text>
+                </svg>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>PRODUCT VAULT ✳</span>
+            <span>WARRANTY TRACKING ✳</span>
+            <span>RECEIPT STORAGE ✳</span>
+            <span>SERVICE HISTORY ✳</span>
+            <span>EXPIRY RADAR ✳</span>
+
+            <span>PRODUCT VAULT ✳</span>
+            <span>WARRANTY TRACKING ✳</span>
+            <span>RECEIPT STORAGE ✳</span>
+            <span>SERVICE HISTORY ✳</span>
+            <span>EXPIRY RADAR ✳</span>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="section-heading">
+            <div class="eyebrow mono">03 — WHAT PROOFLY DOES</div>
+
+            <h2>
+                Less searching.<br>
+                More <span>knowing.</span>
+            </h2>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-number mono">01 / PRODUCT VAULT</div>
+                <h3>Everything in one place.</h3>
+                <p>
+                    Keep your product details, brands, purchase dates
+                    and warranty information organised.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number mono">02 / RECEIPT STORAGE</div>
+                <h3>Your proof, preserved.</h3>
+                <p>
+                    Upload and access your purchase receipts whenever
+                    you need them.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number mono">03 / EXPIRY RADAR</div>
+                <h3>Stay ahead of expiry.</h3>
+                <p>
+                    Check active, expiring and expired warranties
+                    with a clear countdown.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number mono">04 / SERVICE HISTORY</div>
+                <h3>Remember every repair.</h3>
+                <p>
+                    Maintain service records, service centre details
+                    and repair costs for your products.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LIFECYCLE -->
+    <section class="lifecycle">
+        <div class="section-heading">
+            <div class="eyebrow mono">04 — A SIMPLE SYSTEM</div>
+
+            <h2>
+                Your product's<br>
+                journey, <span>organised.</span>
+            </h2>
+        </div>
+
+        <div class="lifecycle-list">
+
+            <div class="lifecycle-item">
+                <div class="number mono">01</div>
+                <h3>Register your purchase.</h3>
+            </div>
+
+            <div class="lifecycle-item">
+                <div class="number mono">02</div>
+                <h3>Store its receipt and details.</h3>
+            </div>
+
+            <div class="lifecycle-item">
+                <div class="number mono">03</div>
+                <h3>Monitor the warranty period.</h3>
+            </div>
+
+            <div class="lifecycle-item">
+                <div class="number mono">04</div>
+                <h3>Track service and repairs.</h3>
+            </div>
+
+            <div class="lifecycle-item">
+                <div class="number mono">05</div>
+                <h3>Stay informed before expiry.</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta">
+        <div class="eyebrow mono">05 — MAKE EVERY PURCHASE COUNT</div>
+
+        <h2>
+            Don't just buy it.<br>
+            <span>Keep its proof.</span>
+        </h2>
+
+        <p>
+            Start organising your products, receipts and warranties
+            with Proofly.
+        </p>
+
+        <a href="{% url 'register' %}" class="primary-button">
+            Create your account ↗
+        </a>
+
+        <div class="cta-band"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="{% url 'home' %}" class="logo">proofly<span>.</span></a>
+
+        <span>Built to keep what matters organised.</span>
+
+        <span class="mono">© 2026 PROOFLY</span>
+    </footer>
+
+    <!-- LIBRARIES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (reduceMotion) {
+            document.querySelectorAll(
+                ".hero-animate, .lifecycle-item"
+            ).forEach((element) => {
+                element.style.opacity = "1";
+                element.style.transform = "none";
+            });
+
+            const path = document.querySelector("#journey-path");
+            path.style.strokeDashoffset = "0";
+        } else {
+            // Lenis + ScrollTrigger integration
+            const lenis = new Lenis({
+                duration: 1.1,
+                smoothWheel: true,
+                wheelMultiplier: 0.9
+            });
+
+            lenis.on("scroll", ScrollTrigger.update);
+
+            gsap.ticker.add((time) => {
+                lenis.raf(time * 1000);
+            });
+
+            gsap.ticker.lagSmoothing(0);
+
+            // Hero entrance
+            gsap.from(".hero-animate", {
+                y: 42,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.14,
+                ease: "power3.out",
+                delay: 0.15
+            });
+
+            // Prepare the SVG path for a true scroll-drawn effect
+            const journeyPath = document.querySelector("#journey-path");
+            const pathLength = journeyPath.getTotalLength();
+
+            gsap.set(journeyPath, {
+                strokeDasharray: pathLength,
+                strokeDashoffset: pathLength
+            });
+
+            const storySteps = [
+                "01 / PURCHASE REGISTERED",
+                "02 / RECEIPT STORED",
+                "03 / WARRANTY MONITORED",
+                "04 / SERVICE RECORDED",
+                "05 / PEACE OF MIND"
+            ];
+
+            const storyStep = document.querySelector("#story-step");
+
+            // Desktop: pin the story panel while the line draws.
+            // Mobile: keep natural scrolling and draw the line in view.
+            const mm = gsap.matchMedia();
+
+            mm.add("(min-width: 801px)", () => {
+                const storyTimeline = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: ".story",
+                        start: "top top",
+                        end: "+=1500",
+                        scrub: 1,
+                        pin: ".story-inner",
+                        pinSpacing: true,
+                        anticipatePin: 1,
+                        invalidateOnRefresh: true
+                    }
+                });
+
+                storyTimeline.to(journeyPath, {
+                    strokeDashoffset: 0,
+                    ease: "none",
+                    duration: 1
+                });
+
+                storyTimeline.eventCallback("onUpdate", () => {
+                    const index = Math.min(
+                        storySteps.length - 1,
+                        Math.floor(storyTimeline.progress() * storySteps.length)
+                    );
+                    storyStep.textContent = storySteps[index];
+                });
+
+                return () => {
+                    storyTimeline.scrollTrigger?.kill();
+                    storyTimeline.kill();
+                };
+            });
+
+            mm.add("(max-width: 800px)", () => {
+                gsap.to(journeyPath, {
+                    strokeDashoffset: 0,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: ".story",
+                        start: "top 75%",
+                        end: "bottom 35%",
+                        scrub: 1
+                    }
+                });
+
+                ScrollTrigger.create({
+                    trigger: ".story",
+                    start: "top 75%",
+                    end: "bottom 35%",
+                    onUpdate: (self) => {
+                        const index = Math.min(
+                            storySteps.length - 1,
+                            Math.floor(self.progress * storySteps.length)
+                        );
+                        storyStep.textContent = storySteps[index];
+                    }
+                });
+            });
+
+            // Feature cards reveal in sequence
+            gsap.from(".feature-card", {
+                y: 55,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.13,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: ".feature-grid",
+                    start: "top 82%"
+                }
+            });
+
+            // Product lifecycle items illuminate as they enter view
+            gsap.utils.toArray(".lifecycle-item").forEach((item) => {
+                gsap.to(item, {
+                    opacity: 1,
+                    y: 0,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 82%",
+                        end: "top 48%",
+                        scrub: true
+                    }
+                });
+            });
+
+            // CTA reveal and rising green strip
+            gsap.from(".cta > *:not(.cta-band)", {
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.12,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: ".cta",
+                    start: "top 75%"
+                }
+            });
+
+            gsap.to(".cta-band", {
+                y: 0,
+                duration: 0.9,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".cta",
+                    start: "top 80%"
+                }
+            });
+
+            window.addEventListener("load", () => {
+                ScrollTrigger.refresh();
+            });
+
+            window.addEventListener("resize", () => {
+                ScrollTrigger.refresh();
+            });
+        }
+    </script>
+
+</body>
+</html>

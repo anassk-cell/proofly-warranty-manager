@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Proofly</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #12345A;
+        }
+
+        .details-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .page-title {
+            color: #12345A;
+            font-weight: 700;
+        }
+
+        .label {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .value {
+            font-weight: 600;
+            color: #12345A;
+        }
+
+        .progress {
+            border-radius: 20px;
+            background: #e9ecef;
+        }
+
+        .progress-bar {
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark px-4 py-3">
+        <a class="navbar-brand fw-bold" href="{% url 'dashboard' %}">
+            PROOFLY
+        </a>
+
+        <a href="{% url 'product_list' %}" class="btn btn-outline-light btn-sm">
+            My Products
+        </a>
+    </nav>
+
+    <div class="container py-5">
+
+        <div class="mb-4">
+            <h2 class="page-title">{{ product.product_name }}</h2>
+            <p class="text-muted">{{ product.brand }}</p>
+        </div>
+
+        <div class="card details-card">
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold mb-4">Product Information</h5>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="label">Product Name</div>
+                        <div class="value">{{ product.product_name }}</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="label">Brand</div>
+                        <div class="value">{{ product.brand }}</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="label">Category</div>
+                        <div class="value">{{ product.category }}</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="label">Purchase Date</div>
+                        <div class="value">{{ product.purchase_date }}</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="label">Warranty End Date</div>
+                        <div class="value">{{ product.warranty_end_date }}</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="label">Warranty Status</div>
+                        <div class="value">
+                            {% if product.warranty_status == "Active" %}
+                                <span class="badge bg-success">Active</span>
+                            {% elif product.warranty_status == "Expiring Soon" %}
+                                <span class="badge bg-warning text-dark">Expiring Soon</span>
+                            {% else %}
+                                <span class="badge bg-danger">Expired</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="label">Days Remaining</div>
+                        <div class="value">
+                            {% if product.days_remaining < 0 %}
+                                Expired
+                            {% else %}
+                                {{ product.days_remaining }} days
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="label">Receipt</div>
+
+                        {% if product.receipt %}
+                            <a href="{{ product.receipt.url }}" target="_blank" rel="noopener noreferrer">
+                                View Receipt
+                            </a>
+                        {% else %}
+                            <span class="text-muted">No receipt uploaded</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-12">
+                        <div class="label">Additional Notes</div>
+                        <div class="value">
+                            {{ product.notes|default:"No additional notes." }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Warranty Timeline -->
+                <h5 class="fw-bold mb-3">Warranty Timeline</h5>
+
+                <div class="progress mb-2" style="height: 12px;">
+                    <div class="progress-bar bg-success"
+                         role="progressbar"
+                         style="width: {{ product.warranty_progress }}%;">
+                    </div>
+                </div>
+
+                <small class="text-muted">
+                    Warranty ends on {{ product.warranty_end_date }}
+                </small>
+
+                <hr class="my-4">
+
+                <!-- Service History -->
+                <h4 class="mb-3">Service History</h4>
+
+                {% for service in service_records %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5>{{ service.service_center }}</h5>
+
+                            <p class="mb-1">
+                                <strong>Date:</strong> {{ service.service_date }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Description:</strong> {{ service.description }}
+                            </p>
+
+                            <p class="mb-0">
+                                <strong>Cost:</strong> ₹{{ service.cost }}
+                            </p>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-muted">No service records added yet.</p>
+                {% endfor %}
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+
+                    <a href="{% url 'edit_product' product.pk %}" class="btn btn-primary">
+                        Edit Product
+                    </a>
+
+                    <a href="{% url 'product_list' %}" class="btn btn-secondary">
+                        Back to Products
+                    </a>
+
+                    <a href="{% url 'delete_product' product.pk %}" class="btn btn-danger">
+                        Delete Product
+                    </a>
+
+                    <a href="{% url 'add_service_record' product.pk %}" class="btn btn-success">
+                        + Add Service Record
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

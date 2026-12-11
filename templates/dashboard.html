@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Proofly</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lenis CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css">
+
+    <style>
+        :root {
+            --navy: #12345A;
+            --navy-dark: #0b2340;
+            --green: #159B68;
+            --green-light: #e8f7f0;
+            --background: #f5f7fb;
+            --text: #263445;
+            --muted: #8290a3;
+            --border: #edf0f5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 255px;
+            background: var(--navy-dark);
+            padding: 28px 18px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            color: white;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            padding: 0 14px;
+        }
+
+        .brand span {
+            color: #36c98b;
+        }
+
+        .sidebar-label {
+            color: #8093aa;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 35px 14px 12px;
+            text-transform: uppercase;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            color: #b7c5d5;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .side-link i {
+            font-size: 17px;
+        }
+
+        .side-link:hover,
+        .side-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.11);
+        }
+
+        .side-link.active {
+            border-left: 3px solid #36c98b;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar-note {
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 15px;
+            color: #d4deea;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 255px;
+            min-height: 100vh;
+            padding: 35px 42px;
+            max-width: 1700px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 35px;
+        }
+
+        .page-heading {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.8px;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .date-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .add-button {
+            background: var(--green);
+            color: white;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            transition: all 0.25s ease;
+        }
+
+        .add-button:hover {
+            background: #107d54;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(21, 155, 104, 0.2);
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome-banner {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #12345A, #1b527d);
+            color: white;
+            border-radius: 18px;
+            padding: 30px 32px;
+            margin-bottom: 28px;
+        }
+
+        .welcome-banner::after {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            right: 50px;
+            top: -120px;
+            box-shadow: 0 0 0 30px rgba(255,255,255,0.03),
+                        0 0 0 60px rgba(255,255,255,0.025);
+        }
+
+        .welcome-banner h2 {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .welcome-banner p {
+            color: #d2dfec;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .welcome-icon {
+            position: absolute;
+            right: 45px;
+            bottom: 12px;
+            font-size: 85px;
+            color: rgba(255,255,255,0.13);
+        }
+
+        /* STATISTICS */
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 21px;
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(18, 52, 90, 0.08);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+        }
+
+        .icon-blue {
+            color: #2876c7;
+            background: #eaf3ff;
+        }
+
+        .icon-green {
+            color: #159B68;
+            background: #e8f7f0;
+        }
+
+        .icon-orange {
+            color: #d58b16;
+            background: #fff5df;
+        }
+
+        .icon-red {
+            color: #d64b4b;
+            background: #ffeded;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stat-number {
+            color: var(--navy);
+            font-size: 31px;
+            font-weight: 800;
+            margin-top: 5px;
+            letter-spacing: -1px;
+        }
+
+        .stat-description {
+            color: #9aa5b3;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        /* SECTION CARDS */
+
+        .content-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 24px;
+            height: 100%;
+        }
+
+        .section-heading {
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .view-all {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .view-all:hover {
+            color: #107d54;
+        }
+
+        /* PRODUCT ROWS */
+
+        .product-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .product-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            color: var(--navy);
+            background: #edf3f9;
+            font-size: 17px;
+        }
+
+        .product-name {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .product-meta {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .days-badge {
+            white-space: nowrap;
+            padding: 7px 10px;
+            border-radius: 20px;
+            background: #fff4dc;
+            color: #a66c0b;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .product-view {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .product-view:hover {
+            color: var(--navy);
+        }
+
+        /* QUICK ACTIONS */
+
+        .quick-action {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--navy);
+            transition: all 0.25s ease;
+            height: 100%;
+        }
+
+        .quick-action:hover {
+            border-color: #b8dfce;
+            background: #f5fbf8;
+            color: var(--navy);
+            transform: translateY(-3px);
+        }
+
+        .quick-action i {
+            font-size: 20px;
+            color: var(--green);
+        }
+
+        .quick-action strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .quick-action small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* MESSAGES */
+
+        .alert {
+            border-radius: 11px;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            color: #9aa5b3;
+            font-size: 11px;
+            text-align: center;
+            padding: 25px 0 5px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 991px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 17px;
+            }
+
+            .sidebar .brand {
+                padding: 0 5px;
+            }
+
+            .sidebar-label,
+            .sidebar-bottom,
+            .sidebar-note {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                margin-top: 15px;
+            }
+
+            .side-link {
+                margin: 0;
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            .side-link i {
+                font-size: 14px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 28px 22px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 23px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 12px;
+                flex-direction: column;
+                margin-bottom: 23px;
+            }
+
+            .page-heading {
+                font-size: 22px;
+            }
+
+            .welcome-banner {
+                padding: 24px 20px;
+            }
+
+            .welcome-banner h2 {
+                font-size: 21px;
+            }
+
+            .welcome-icon {
+                right: 15px;
+                font-size: 55px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-number {
+                font-size: 26px;
+            }
+
+            .content-card {
+                padding: 18px;
+            }
+
+            .days-badge {
+                font-size: 9px;
+                padding: 6px 8px;
+            }
+        }
+
+        /* REDUCED MOTION ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="{% url 'dashboard' %}" class="brand">
+            Proofly<span>.</span>
+        </a>
+
+        <div class="sidebar-label">Workspace</div>
+
+        <nav>
+            <a href="{% url 'dashboard' %}" class="side-link active">
+                <i class="bi bi-grid-1x2-fill"></i>
+                Dashboard
+            </a>
+
+            <a href="{% url 'product_list' %}" class="side-link">
+                <i class="bi bi-box-seam"></i>
+                My Products
+            </a>
+
+            <a href="{% url 'expiry_radar' %}" class="side-link">
+                <i class="bi bi-radar"></i>
+                Expiry Radar
+            </a>
+
+            <a href="{% url 'add_product' %}" class="side-link">
+                <i class="bi bi-plus-circle"></i>
+                Add Product
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note mb-3">
+                <i class="bi bi-shield-check text-success me-1"></i>
+                Keep your products and warranty information organized in one place.
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="side-link w-100 border-0 bg-transparent text-start">
+                    <i class="bi bi-box-arrow-left"></i>
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+
+            <div>
+                <h1 class="page-heading mb-0">Dashboard Overview</h1>
+                <p class="page-subtitle mb-0">
+                    Here's what's happening with your warranties.
+                </p>
+            </div>
+
+            <div class="top-actions">
+                <a href="{% url 'add_product' %}" class="add-button">
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Add Product
+                </a>
+            </div>
+
+        </div>
+
+        <!-- MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    {{ message }}
+
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner reveal">
+
+            <div class="position-relative" style="z-index: 2;">
+                <span class="badge rounded-pill bg-light text-success mb-3">
+                    YOUR WARRANTY WORKSPACE
+                </span>
+
+                <h2>Welcome back!</h2>
+
+                <p>
+                    Manage your products, track warranties and stay ahead of expiry dates.
+                </p>
+            </div>
+
+            <i class="bi bi-shield-check welcome-icon"></i>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="row g-3 mb-4">
+
+            <div class="col-6 col-xl-3 reveal">
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">TOTAL PRODUCTS</span>
+
+                        <div class="stat-icon icon-blue">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-number counter" data-count="{{ total_products|default:0 }}">
+                        0
+                    </div>
+
+                    <div class="stat-description">Registered products</div>
+
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3 reveal">
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">ACTIVE WARRANTIES</span>
+
+                        <div class="stat-icon icon-green">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-number counter" data-count="{{ active_warranties|default:0 }}">
+                        0
+                    </div>
+
+                    <div class="stat-description">Currently protected</div>
+
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3 reveal">
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">EXPIRING SOON</span>
+
+                        <div class="stat-icon icon-orange">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-number counter" data-count="{{ expiring_soon|default:0 }}">
+                        0
+                    </div>
+
+                    <div class="stat-description">Within 30 days</div>
+
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3 reveal">
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">EXPIRED</span>
+
+                        <div class="stat-icon icon-red">
+                            <i class="bi bi-exclamation-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-number counter" data-count="{{ expired_warranties|default:0 }}">
+                        0
+                    </div>
+
+                    <div class="stat-description">Past warranty date</div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- UPCOMING EXPIRIES -->
+        <section class="content-card mb-4 reveal">
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+
+                <div>
+                    <h3 class="section-heading">
+                        <i class="bi bi-alarm me-2 text-warning"></i>
+                        Upcoming Warranty Expiries
+                    </h3>
+
+                    <p class="section-description mb-0">
+                        Keep an eye on warranties expiring within 30 days.
+                    </p>
+                </div>
+
+                <a href="{% url 'expiry_radar' %}" class="view-all">
+                    View Radar <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+            </div>
+
+            {% for product in upcoming_products %}
+
+                <div class="product-row">
+
+                    <div class="product-info">
+
+                        <div class="product-icon">
+                            <i class="bi bi-box"></i>
+                        </div>
+
+                        <div>
+                            <div class="product-name">
+                                {{ product.product_name }}
+                            </div>
+
+                            <div class="product-meta">
+                                {{ product.brand }} · {{ product.category }}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <span class="days-badge">
+                            {{ product.days_remaining }} days left
+                        </span>
+
+                        <a href="{% url 'product_detail' product.pk %}" class="product-view">
+                            View <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="text-center py-4">
+
+                    <i class="bi bi-check-circle text-success fs-2"></i>
+
+                    <h6 class="fw-bold mt-2" style="color: var(--navy);">
+                        You're all caught up!
+                    </h6>
+
+                    <p class="text-muted small mb-0">
+                        No warranties are expiring in the next 30 days.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- RECENT PRODUCTS -->
+        <section class="content-card mb-4 reveal">
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+
+                <div>
+                    <h3 class="section-heading">
+                        <i class="bi bi-clock-history me-2 text-success"></i>
+                        Recently Added Products
+                    </h3>
+
+                    <p class="section-description mb-0">
+                        Your latest registered products.
+                    </p>
+                </div>
+
+                <a href="{% url 'product_list' %}" class="view-all">
+                    View All <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+            </div>
+
+            {% for product in recent_products %}
+
+                <div class="product-row">
+
+                    <div class="product-info">
+
+                        <div class="product-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+
+                        <div>
+                            <div class="product-name">
+                                {{ product.product_name }}
+                            </div>
+
+                            <div class="product-meta">
+                                {{ product.brand }} · {{ product.category }}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <a href="{% url 'product_detail' product.pk %}" class="product-view">
+                        View Details <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <div class="text-center py-4">
+
+                    <i class="bi bi-box-seam text-secondary fs-2"></i>
+
+                    <h6 class="fw-bold mt-2" style="color: var(--navy);">
+                        No products yet
+                    </h6>
+
+                    <p class="text-muted small">
+                        Start organizing your warranties by adding your first product.
+                    </p>
+
+                    <a href="{% url 'add_product' %}" class="add-button d-inline-block">
+                        + Add First Product
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="content-card reveal">
+
+            <div class="mb-3">
+                <h3 class="section-heading">Quick Actions</h3>
+
+                <p class="section-description mb-0">
+                    Get things done faster.
+                </p>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <a href="{% url 'add_product' %}" class="quick-action">
+                        <i class="bi bi-plus-circle"></i>
+
+                        <div>
+                            <strong>Add New Product</strong>
+                            <small>Register a product and warranty</small>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{% url 'product_list' %}" class="quick-action">
+                        <i class="bi bi-collection"></i>
+
+                        <div>
+                            <strong>Manage Products</strong>
+                            <small>Search and update your products</small>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{% url 'expiry_radar' %}" class="quick-action">
+                        <i class="bi bi-radar"></i>
+
+                        <div>
+                            <strong>Check Expiry Radar</strong>
+                            <small>Review upcoming expiries</small>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="mb-1">Proofly. · Smart Warranty Management</p>
+            <p class="mb-0">Built with Python, Django, Bootstrap and GSAP.</p>
+        </footer>
+
+    </main>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+
+    <!-- LENIS -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const reduceMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            if (reduceMotion) {
+                document.querySelectorAll(".counter").forEach(function (counter) {
+                    counter.textContent = counter.dataset.count || "0";
+                });
+                return;
+            }
+
+            // LENIS SMOOTH SCROLL
+            if (typeof Lenis !== "undefined") {
+
+                const lenis = new Lenis({
+                    duration: 1.1,
+                    smoothWheel: true
+                });
+
+                function raf(time) {
+                    lenis.raf(time);
+                    requestAnimationFrame(raf);
+                }
+
+                requestAnimationFrame(raf);
+            }
+
+            // GSAP ENTRANCE ANIMATIONS
+            if (typeof gsap !== "undefined") {
+
+                gsap.from(".sidebar .brand", {
+                    opacity: 0,
+                    x: -15,
+                    duration: 0.7,
+                    ease: "power2.out"
+                });
+
+                gsap.from(".welcome-banner", {
+                    opacity: 0,
+                    y: 25,
+                    duration: 0.8,
+                    delay: 0.15,
+                    ease: "power3.out"
+                });
+
+                gsap.from(".reveal", {
+                    opacity: 0,
+                    y: 22,
+                    duration: 0.7,
+                    stagger: 0.1,
+                    delay: 0.25,
+                    ease: "power3.out"
+                });
+
+                // ANIMATED STAT COUNTERS
+                document.querySelectorAll(".counter").forEach(function (counter) {
+
+                    const target = Number(counter.dataset.count) || 0;
+
+                    const counterValue = { value: 0 };
+
+                    gsap.to(counterValue, {
+                        value: target,
+                        duration: 1.4,
+                        delay: 0.5,
+                        ease: "power2.out",
+
+                        onUpdate: function () {
+                            counter.textContent = Math.round(counterValue.value);
+                        }
+
+                    });
+
+                });
+
+            } else {
+
+                // Fallback if GSAP is unavailable
+                document.querySelectorAll(".counter").forEach(function (counter) {
+                    counter.textContent = counter.dataset.count || "0";
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
