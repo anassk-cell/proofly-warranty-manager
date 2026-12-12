@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Expiry Radar{% endblock %}
+
+{% block content %}
+<div class="py-3">
+
+    <div class="mb-4">
+        <h2 class="page-title">Expiry Radar</h2>
+        <p class="text-muted">Keep track of warranties that are expiring soon or have already expired.</p>
+    </div>
+
+    <div class="mb-4">
+        <a href="{% url 'add_product' %}" class="btn btn-proofly">+ Add Product</a>
+    </div>
+
+    <!-- Expiring soon -->
+    <h4 class="fw-bold mb-3 text-brand">Expiring Soon</h4>
+
+    <div class="row g-4 mb-5">
+        {% for product in upcoming_products %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card expiry-card h-100">
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-light text-dark">{{ product.category }}</span>
+                        <span class="days-badge">{{ product.days_remaining }} days left</span>
+                    </div>
+
+                    <h5 class="fw-bold text-brand">{{ product.product_name }}</h5>
+                    <p class="text-muted">{{ product.brand }}</p>
+
+                    <hr>
+
+                    <p><strong>Warranty Ends:</strong> {{ product.warranty_end_date }}</p>
+
+                    <a href="{% url 'product_detail' product.pk %}" class="btn btn-proofly btn-sm">View Details</a>
+
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="empty-state text-center">
+                <h5 class="fw-bold text-brand">No Upcoming Expiries!</h5>
+                <p class="text-muted mb-0">Great! You currently have no warranties expiring soon.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Expired -->
+    <h4 class="fw-bold mb-3" style="color: #b42318;">Expired Warranties</h4>
+
+    <div class="row g-4">
+        {% for product in expired_products %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card expiry-card h-100">
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-light text-dark">{{ product.category }}</span>
+                        <span class="expired-badge">Expired</span>
+                    </div>
+
+                    <h5 class="fw-bold text-brand">{{ product.product_name }}</h5>
+                    <p class="text-muted">{{ product.brand }}</p>
+
+                    <hr>
+
+                    <p><strong>Warranty Ended:</strong> {{ product.warranty_end_date }}</p>
+
+                    <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline-danger btn-sm">View Details</a>
+
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="empty-state text-center">
+                <h5 class="fw-bold" style="color: #087443;">No Expired Warranties!</h5>
+                <p class="text-muted mb-0">All your registered warranties are still within their warranty period.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

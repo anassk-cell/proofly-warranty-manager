@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Service Record{% endblock %}
+
+{% block content %}
+<div class="confirm-card text-center">
+
+    <h3 class="text-danger fw-bold">Delete Service Record?</h3>
+
+    <p class="text-muted mt-3">
+        Delete the service at <strong>{{ service.service_center }}</strong>
+        on {{ service.service_date }} for <strong>{{ product.product_name }}</strong>?
+    </p>
+
+    <p class="small text-danger">This action cannot be undone.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'product_detail' product.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+
+</div>
+{% endblock %}

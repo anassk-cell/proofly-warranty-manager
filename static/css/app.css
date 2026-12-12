@@ -1,0 +1,125 @@
+/* Shared styles for all Bootstrap-based Proofly pages. */
+
+body {
+    background: #f4f7fb;
+    font-family: Arial, sans-serif;
+}
+
+.navbar-proofly {
+    background: #12345A;
+}
+
+.page-title {
+    color: #12345A;
+    font-weight: 700;
+}
+
+.text-brand {
+    color: #12345A;
+}
+
+.btn-proofly {
+    background: #159B68;
+    color: white;
+    border: none;
+}
+
+.btn-proofly:hover {
+    background: #107d54;
+    color: white;
+}
+
+/* Cards */
+.product-card,
+.expiry-card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s;
+}
+
+.product-card:hover,
+.expiry-card:hover {
+    transform: translateY(-4px);
+}
+
+.details-card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.detail-label {
+    color: #777;
+    font-size: 13px;
+}
+
+.detail-value {
+    font-weight: 600;
+    color: #12345A;
+}
+
+.progress {
+    border-radius: 20px;
+    background: #e9ecef;
+}
+
+.progress-bar {
+    border-radius: 20px;
+}
+
+/* Forms */
+.form-container {
+    max-width: 700px;
+    margin: 50px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.confirm-card {
+    max-width: 500px;
+    margin: 80px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.auth-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Expiry radar */
+.days-badge,
+.expired-badge {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.days-badge {
+    background: #fff0c2;
+    color: #946200;
+}
+
+.expired-badge {
+    background: #ffe0e0;
+    color: #b42318;
+}
+
+.empty-state {
+    background: white;
+    border-radius: 16px;
+    padding: 50px 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}

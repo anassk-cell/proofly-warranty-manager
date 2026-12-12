@@ -1,0 +1,9 @@
+# Normalise line endings so Windows and Linux contributors get clean diffs.
+* text=auto eol=lf
+
+# Binary assets
+*.woff binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.jpeg binary

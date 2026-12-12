@@ -1,0 +1,265 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8f5">
+
+    <title>Proofly — Your Products. Protected.</title>
+    <meta name="description" content="Keep your product receipts, warranties and service history organised with Proofly.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo">proofly<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#journey">How it works</a>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}" class="nav-button">Get Started ↗</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow hero-animate">YOUR PRODUCTS. YOUR PROOF. YOUR PEACE.</div>
+
+            <h1 class="hero-animate">
+                Every product<br>
+                has a <span class="highlight">story.</span><br>
+                Keep its proof.
+            </h1>
+
+            <p class="hero-description hero-animate">
+                Receipts get lost. Warranties expire. Service records disappear.
+                Proofly brings everything together in one organised space.
+            </p>
+
+            <div class="hero-actions hero-animate">
+                <a href="{% url 'register' %}" class="primary-button">
+                    Start with Proofly ↗
+                </a>
+
+                <a href="#journey" class="secondary-button">
+                    Discover how it works ↓
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-orb"></div>
+        <div class="hero-index mono">01 — KEEP WHAT MATTERS</div>
+    </section>
+
+    <!-- SCROLL STORY -->
+    <section class="story" id="journey">
+        <div class="story-inner">
+
+            <div class="story-copy">
+                <div class="story-label mono">02 — THE PRODUCT JOURNEY</div>
+
+                <h2>
+                    From purchase<br>
+                    to peace of mind.
+                </h2>
+
+                <p>
+                    One purchase creates a trail of important information.
+                    Proofly keeps that journey organised, from the first receipt
+                    to the last day of warranty.
+                </p>
+
+                <div class="story-step mono" id="story-step">
+                    01 / PURCHASE REGISTERED
+                </div>
+            </div>
+
+            <div class="journey">
+                <svg viewBox="0 0 440 570" role="img" aria-label="A line connecting purchase, receipt, warranty and service">
+                    <path
+                        class="journey-path"
+                        id="journey-path"
+                        d="M 80 45
+                           C 340 45, 350 145, 220 180
+                           S 80 280, 220 315
+                           S 350 410, 220 445
+                           S 100 515, 340 535"
+                    />
+
+                    <circle class="journey-node" cx="80" cy="45" r="9"/>
+                    <circle class="journey-node" cx="220" cy="180" r="9"/>
+                    <circle class="journey-node" cx="220" cy="315" r="9"/>
+                    <circle class="journey-node" cx="220" cy="445" r="9"/>
+                    <circle class="journey-node" cx="340" cy="535" r="9"/>
+
+                    <text class="journey-text" x="100" y="38">PURCHASE</text>
+                    <text class="journey-text" x="245" y="173">RECEIPT</text>
+                    <text class="journey-text" x="245" y="308">WARRANTY</text>
+                    <text class="journey-text" x="245" y="438">SERVICE</text>
+                    <text class="journey-text" x="180" y="565">PEACE OF MIND</text>
+                </svg>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>PRODUCT VAULT ✳</span>
+            <span>WARRANTY TRACKING ✳</span>
+            <span>RECEIPT STORAGE ✳</span>
+            <span>SERVICE HISTORY ✳</span>
+            <span>EXPIRY RADAR ✳</span>
+
+            <span>PRODUCT VAULT ✳</span>
+            <span>WARRANTY TRACKING ✳</span>
+            <span>RECEIPT STORAGE ✳</span>
+            <span>SERVICE HISTORY ✳</span>
+            <span>EXPIRY RADAR ✳</span>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="section-heading">
+            <div class="eyebrow mono">03 — WHAT PROOFLY DOES</div>
+
+            <h2>
+                Less searching.<br>
+                More <span>knowing.</span>
+            </h2>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-number mono">01 / PRODUCT VAULT</div>
+                <h3>Everything in one place.</h3>
+                <p>
+                    Keep your product details, brands, purchase dates
+                    and warranty information organised.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number mono">02 / RECEIPT STORAGE</div>
+                <h3>Your proof, preserved.</h3>
+                <p>
+                    Upload and access your purchase receipts whenever
+                    you need them.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number mono">03 / EXPIRY RADAR</div>
+                <h3>Stay ahead of expiry.</h3>
+                <p>
+                    Check active, expiring and expired warranties
+                    with a clear countdown.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number mono">04 / SERVICE HISTORY</div>
+                <h3>Remember every repair.</h3>
+                <p>
+                    Maintain service records, service centre details
+                    and repair costs for your products.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LIFECYCLE -->
+    <section class="lifecycle">
+        <div class="section-heading">
+            <div class="eyebrow mono">04 — A SIMPLE SYSTEM</div>
+
+            <h2>
+                Your product's<br>
+                journey, <span>organised.</span>
+            </h2>
+        </div>
+
+        <div class="lifecycle-list">
+
+            <div class="lifecycle-item">
+                <div class="number mono">01</div>
+                <h3>Register your purchase.</h3>
+            </div>
+
+            <div class="lifecycle-item">
+                <div class="number mono">02</div>
+                <h3>Store its receipt and details.</h3>
+            </div>
+
+            <div class="lifecycle-item">
+                <div class="number mono">03</div>
+                <h3>Monitor the warranty period.</h3>
+            </div>
+
+            <div class="lifecycle-item">
+                <div class="number mono">04</div>
+                <h3>Track service and repairs.</h3>
+            </div>
+
+            <div class="lifecycle-item">
+                <div class="number mono">05</div>
+                <h3>Stay informed before expiry.</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta">
+        <div class="eyebrow mono">05 — MAKE EVERY PURCHASE COUNT</div>
+
+        <h2>
+            Don't just buy it.<br>
+            <span>Keep its proof.</span>
+        </h2>
+
+        <p>
+            Start organising your products, receipts and warranties
+            with Proofly.
+        </p>
+
+        <a href="{% url 'register' %}" class="primary-button">
+            Create your account ↗
+        </a>
+
+        <div class="cta-band"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="{% url 'home' %}" class="logo">proofly<span>.</span></a>
+
+        <span>Built to keep what matters organised.</span>
+
+        <span class="mono">© 2026 PROOFLY</span>
+    </footer>
+
+    <!-- LIBRARIES -->
+    <script src="{% static 'vendor/gsap/gsap.min.js' %}"></script>
+    <script src="{% static 'vendor/gsap/ScrollTrigger.min.js' %}"></script>
+    <script src="{% static 'vendor/lenis/lenis.min.js' %}"></script>
+
+    <script src="{% static 'js/home.js' %}"></script>
+
+</body>
+</html>

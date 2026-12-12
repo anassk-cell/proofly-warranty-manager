@@ -1,0 +1,441 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Proofly</title>
+
+    <!-- Bootstrap -->
+    <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lenis CSS -->
+    <link rel="stylesheet" href="{% static 'vendor/lenis/lenis.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="{% url 'dashboard' %}" class="brand">
+            Proofly<span>.</span>
+        </a>
+
+        <div class="sidebar-label">Workspace</div>
+
+        <nav>
+            <a href="{% url 'dashboard' %}" class="side-link active">
+                <i class="bi bi-grid-1x2-fill"></i>
+                Dashboard
+            </a>
+
+            <a href="{% url 'product_list' %}" class="side-link">
+                <i class="bi bi-box-seam"></i>
+                My Products
+            </a>
+
+            <a href="{% url 'expiry_radar' %}" class="side-link">
+                <i class="bi bi-radar"></i>
+                Expiry Radar
+            </a>
+
+            <a href="{% url 'add_product' %}" class="side-link">
+                <i class="bi bi-plus-circle"></i>
+                Add Product
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note mb-3">
+                <i class="bi bi-shield-check text-success me-1"></i>
+                Keep your products and warranty information organized in one place.
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="side-link w-100 border-0 bg-transparent text-start">
+                    <i class="bi bi-box-arrow-left"></i>
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+
+            <div>
+                <h1 class="page-heading mb-0">Dashboard Overview</h1>
+                <p class="page-subtitle mb-0">
+                    Here's what's happening with your warranties.
+                </p>
+            </div>
+
+            <div class="top-actions">
+                <a href="{% url 'add_product' %}" class="add-button">
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Add Product
+                </a>
+            </div>
+
+        </div>
+
+        <!-- MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    {{ message }}
+
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner reveal">
+
+            <div class="position-relative" style="z-index: 2;">
+                <span class="badge rounded-pill bg-light text-success mb-3">
+                    YOUR WARRANTY WORKSPACE
+                </span>
+
+                <h2>Welcome back!</h2>
+
+                <p>
+                    Manage your products, track warranties and stay ahead of expiry dates.
+                </p>
+            </div>
+
+            <i class="bi bi-shield-check welcome-icon"></i>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="row g-3 mb-4">
+
+            <div class="col-6 col-xl-3 reveal">
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">TOTAL PRODUCTS</span>
+
+                        <div class="stat-icon icon-blue">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-number counter" data-count="{{ total_products|default:0 }}">
+                        0
+                    </div>
+
+                    <div class="stat-description">Registered products</div>
+
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3 reveal">
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">ACTIVE WARRANTIES</span>
+
+                        <div class="stat-icon icon-green">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-number counter" data-count="{{ active_warranties|default:0 }}">
+                        0
+                    </div>
+
+                    <div class="stat-description">Currently protected</div>
+
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3 reveal">
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">EXPIRING SOON</span>
+
+                        <div class="stat-icon icon-orange">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-number counter" data-count="{{ expiring_soon|default:0 }}">
+                        0
+                    </div>
+
+                    <div class="stat-description">Within 30 days</div>
+
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3 reveal">
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">EXPIRED</span>
+
+                        <div class="stat-icon icon-red">
+                            <i class="bi bi-exclamation-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-number counter" data-count="{{ expired_warranties|default:0 }}">
+                        0
+                    </div>
+
+                    <div class="stat-description">Past warranty date</div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- UPCOMING EXPIRIES -->
+        <section class="content-card mb-4 reveal">
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+
+                <div>
+                    <h3 class="section-heading">
+                        <i class="bi bi-alarm me-2 text-warning"></i>
+                        Upcoming Warranty Expiries
+                    </h3>
+
+                    <p class="section-description mb-0">
+                        Keep an eye on warranties expiring within 30 days.
+                    </p>
+                </div>
+
+                <a href="{% url 'expiry_radar' %}" class="view-all">
+                    View Radar <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+            </div>
+
+            {% for product in upcoming_products %}
+
+                <div class="product-row">
+
+                    <div class="product-info">
+
+                        <div class="product-icon">
+                            <i class="bi bi-box"></i>
+                        </div>
+
+                        <div>
+                            <div class="product-name">
+                                {{ product.product_name }}
+                            </div>
+
+                            <div class="product-meta">
+                                {{ product.brand }} · {{ product.category }}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <span class="days-badge">
+                            {{ product.days_remaining }} days left
+                        </span>
+
+                        <a href="{% url 'product_detail' product.pk %}" class="product-view">
+                            View <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="text-center py-4">
+
+                    <i class="bi bi-check-circle text-success fs-2"></i>
+
+                    <h6 class="fw-bold mt-2" style="color: var(--navy);">
+                        You're all caught up!
+                    </h6>
+
+                    <p class="text-muted small mb-0">
+                        No warranties are expiring in the next 30 days.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- RECENT PRODUCTS -->
+        <section class="content-card mb-4 reveal">
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+
+                <div>
+                    <h3 class="section-heading">
+                        <i class="bi bi-clock-history me-2 text-success"></i>
+                        Recently Added Products
+                    </h3>
+
+                    <p class="section-description mb-0">
+                        Your latest registered products.
+                    </p>
+                </div>
+
+                <a href="{% url 'product_list' %}" class="view-all">
+                    View All <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+            </div>
+
+            {% for product in recent_products %}
+
+                <div class="product-row">
+
+                    <div class="product-info">
+
+                        <div class="product-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+
+                        <div>
+                            <div class="product-name">
+                                {{ product.product_name }}
+                            </div>
+
+                            <div class="product-meta">
+                                {{ product.brand }} · {{ product.category }}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <a href="{% url 'product_detail' product.pk %}" class="product-view">
+                        View Details <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <div class="text-center py-4">
+
+                    <i class="bi bi-box-seam text-secondary fs-2"></i>
+
+                    <h6 class="fw-bold mt-2" style="color: var(--navy);">
+                        No products yet
+                    </h6>
+
+                    <p class="text-muted small">
+                        Start organizing your warranties by adding your first product.
+                    </p>
+
+                    <a href="{% url 'add_product' %}" class="add-button d-inline-block">
+                        + Add First Product
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="content-card reveal">
+
+            <div class="mb-3">
+                <h3 class="section-heading">Quick Actions</h3>
+
+                <p class="section-description mb-0">
+                    Get things done faster.
+                </p>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <a href="{% url 'add_product' %}" class="quick-action">
+                        <i class="bi bi-plus-circle"></i>
+
+                        <div>
+                            <strong>Add New Product</strong>
+                            <small>Register a product and warranty</small>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{% url 'product_list' %}" class="quick-action">
+                        <i class="bi bi-collection"></i>
+
+                        <div>
+                            <strong>Manage Products</strong>
+                            <small>Search and update your products</small>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="{% url 'expiry_radar' %}" class="quick-action">
+                        <i class="bi bi-radar"></i>
+
+                        <div>
+                            <strong>Check Expiry Radar</strong>
+                            <small>Review upcoming expiries</small>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="mb-1">Proofly. · Smart Warranty Management</p>
+            <p class="mb-0">Built with Python, Django, Bootstrap and GSAP.</p>
+        </footer>
+
+    </main>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- GSAP -->
+    <script src="{% static 'vendor/gsap/gsap.min.js' %}"></script>
+
+    <!-- LENIS -->
+    <script src="{% static 'vendor/lenis/lenis.min.js' %}"></script>
+
+    <script src="{% static 'js/dashboard.js' %}"></script>
+
+</body>
+</html>

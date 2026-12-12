@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.product_name }}{% endblock %}
+
+{% block content %}
+<div class="py-3">
+
+    <div class="mb-4">
+        <h2 class="page-title">{{ product.product_name }}</h2>
+        <p class="text-muted">{{ product.brand }}</p>
+    </div>
+
+    <div class="card details-card">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-4">Product Information</h5>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="detail-label">Product Name</div>
+                    <div class="detail-value">{{ product.product_name }}</div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Brand</div>
+                    <div class="detail-value">{{ product.brand }}</div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Category</div>
+                    <div class="detail-value">{{ product.category }}</div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Purchase Date</div>
+                    <div class="detail-value">{{ product.purchase_date }}</div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Warranty End Date</div>
+                    <div class="detail-value">{{ product.warranty_end_date }}</div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Warranty Status</div>
+                    <div class="detail-value">
+                        {% if product.warranty_status == "Active" %}
+                        <span class="badge bg-success">Active</span>
+                        {% elif product.warranty_status == "Expiring Soon" %}
+                        <span class="badge bg-warning text-dark">Expiring Soon</span>
+                        {% else %}
+                        <span class="badge bg-danger">Expired</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Days Remaining</div>
+                    <div class="detail-value">
+                        {% if product.days_remaining < 0 %}Expired{% else %}{{ product.days_remaining }} days{% endif %}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Receipt</div>
+                    {% if product.receipt %}
+                    <a href="{% url 'receipt_download' product.pk %}" target="_blank" rel="noopener noreferrer">View Receipt</a>
+                    {% else %}
+                    <span class="text-muted">No receipt uploaded</span>
+                    {% endif %}
+                </div>
+
+                <div class="col-12">
+                    <div class="detail-label">Additional Notes</div>
+                    <div class="detail-value">{{ product.notes|default:"No additional notes."|linebreaksbr }}</div>
+                </div>
+
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Warranty timeline -->
+            <h5 class="fw-bold mb-3">Warranty Timeline</h5>
+
+            <div class="progress mb-2" style="height: 12px;">
+                <div class="progress-bar {% if product.warranty_status == 'Expired' %}bg-danger{% elif product.warranty_status == 'Expiring Soon' %}bg-warning{% else %}bg-success{% endif %}"
+                    role="progressbar"
+                    style="width: {{ product.warranty_progress }}%;"
+                    aria-valuenow="{{ product.warranty_progress }}" aria-valuemin="0" aria-valuemax="100">
+                </div>
+            </div>
+
+            <small class="text-muted">Warranty ends on {{ product.warranty_end_date }}</small>
+
+            <hr class="my-4">
+
+            <!-- Service history -->
+            <h4 class="mb-3">Service History</h4>
+
+            {% for service in service_records %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                        <h5>{{ service.service_center }}</h5>
+
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'edit_service_record' product.pk service.pk %}"
+                                class="btn btn-outline-primary btn-sm">Edit</a>
+                            <a href="{% url 'delete_service_record' product.pk service.pk %}"
+                                class="btn btn-outline-danger btn-sm">Delete</a>
+                        </div>
+                    </div>
+
+                    <p class="mb-1"><strong>Date:</strong> {{ service.service_date }}</p>
+                    <p class="mb-1"><strong>Description:</strong> {{ service.description }}</p>
+                    <p class="mb-0"><strong>Cost:</strong> ₹{{ service.cost }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">No service records added yet.</p>
+            {% endfor %}
+
+            <div class="mt-4 d-flex flex-wrap gap-2">
+                <a href="{% url 'edit_product' product.pk %}" class="btn btn-primary">Edit Product</a>
+                <a href="{% url 'product_list' %}" class="btn btn-secondary">Back to Products</a>
+                <a href="{% url 'delete_product' product.pk %}" class="btn btn-danger">Delete Product</a>
+                <a href="{% url 'add_service_record' product.pk %}" class="btn btn-success">+ Add Service Record</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
